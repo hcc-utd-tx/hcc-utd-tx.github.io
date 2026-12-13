@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HCC @ UT Dallas | Human-Centered Computing</title>
+  <meta name="description" content="Human-Centered Computing at The University of Texas at Dallas: faculty working on HCI, fabrication, ubiquitous computing, AR/VR, graphics, vision, robotics, and trustworthy AI.">
+  <meta name="theme-color" content="#0c0c0c">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Night is the default; a visitor's own choice is remembered.
+    try { if (localStorage.getItem('hcc-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+  </script>
+</head>
+<body id="top">
+
+  <!-- The mark, defined once and reused -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="hcc-mark" viewBox="-170.025 -75.68 320 320">
+      <g fill-rule="evenodd">
+        <path d="M-145.05 -60H125V57H51V228.64H-51V57H-145.05ZM-137.05 -52V49H-43V220.64H43V49H117V-52Z"/>
+        <path d="M-128.6 -43.55H-101.075V-15.74H-72.975V-43.55H-45.45V40.55H-72.975V12.74H-101.075V40.55H-128.6Z"/>
+        <path d="M-37.55 -29.98H-24.075V-43.55H31.55V-15.74H-10.025V12.74H31.55V40.55H-24.075V26.98H-37.55Z"/>
+        <path d="M-37.55 -29.98H-24.075V-43.55H31.55V-15.74H-10.025V12.74H31.55V40.55H-24.075V26.98H-37.55Z" transform="translate(77 0)"/>
+        <path d="M-34.55 80.12H7.025V52.31H34.55V136.41H7.025V108.6H-34.55Z"/>
+        <path d="M-34.55 148.17H34.55V187.95H27V202.88H16.8V212.19H-16.8V202.88H-27V187.95H-34.55ZM-14.5 167.7V187.4H-8.5V193H8.5V187.4H14.5V167.7Z"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <header class="bar">
+    <div class="wrap">
+      <a class="bar-brand" href="#top">
+        <svg><use href="#hcc-mark"/></svg>
+        <span>HCC @ UT Dallas</span>
+      </a>
+      <nav>
+        <a href="#people">People</a>
+        <a href="#students">Students</a>
+        <a href="#community">Community</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to daylight mode" title="Daylight / night">
+          <svg class="icon-sun" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 4h4v4H4zM5 0h2v2H5zM5 10h2v2H5zM0 5h2v2H0zM10 5h2v2h-2zM1 1h2v2H1zM9 1h2v2H9zM1 9h2v2H1zM9 9h2v2H9z"/></svg>
+          <svg class="icon-moon" viewBox="0 0 12 12" aria-hidden="true"><path d="M5 1h4v1H7v1H6v1H5v4h1v1h1v1h2v1H5v-1H3V9H2V8H1V4h1V3h1V2h2z"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <svg class="hero-map" viewBox="0 0 400 380" aria-hidden="true">
+      <path class="tx" d="M111 1h8v8h-8zM121 1h8v8h-8zM131 1h8v8h-8zM141 1h8v8h-8zM151 1h8v8h-8zM161 1h8v8h-8zM171 1h8v8h-8zM181 1h8v8h-8zM191 1h8v8h-8zM111 11h8v8h-8zM121 11h8v8h-8zM131 11h8v8h-8zM141 11h8v8h-8zM151 11h8v8h-8zM161 11h8v8h-8zM171 11h8v8h-8zM181 11h8v8h-8zM191 11h8v8h-8zM111 21h8v8h-8zM121 21h8v8h-8zM131 21h8v8h-8zM141 21h8v8h-8zM151 21h8v8h-8zM161 21h8v8h-8zM171 21h8v8h-8zM181 21h8v8h-8zM191 21h8v8h-8zM111 31h8v8h-8zM121 31h8v8h-8zM131 31h8v8h-8zM141 31h8v8h-8zM151 31h8v8h-8zM161 31h8v8h-8zM171 31h8v8h-8zM181 31h8v8h-8zM191 31h8v8h-8zM111 41h8v8h-8zM121 41h8v8h-8zM131 41h8v8h-8zM141 41h8v8h-8zM151 41h8v8h-8zM161 41h8v8h-8zM171 41h8v8h-8zM181 41h8v8h-8zM191 41h8v8h-8zM111 51h8v8h-8zM121 51h8v8h-8zM131 51h8v8h-8zM141 51h8v8h-8zM151 51h8v8h-8zM161 51h8v8h-8zM171 51h8v8h-8zM181 51h8v8h-8zM191 51h8v8h-8zM111 61h8v8h-8zM121 61h8v8h-8zM131 61h8v8h-8zM141 61h8v8h-8zM151 61h8v8h-8zM161 61h8v8h-8zM171 61h8v8h-8zM181 61h8v8h-8zM191 61h8v8h-8zM111 71h8v8h-8zM121 71h8v8h-8zM131 71h8v8h-8zM141 71h8v8h-8zM151 71h8v8h-8zM161 71h8v8h-8zM171 71h8v8h-8zM181 71h8v8h-8zM191 71h8v8h-8zM201 71h8v8h-8zM211 71h8v8h-8zM221 71h8v8h-8zM111 81h8v8h-8zM121 81h8v8h-8zM131 81h8v8h-8zM141 81h8v8h-8zM151 81h8v8h-8zM161 81h8v8h-8zM171 81h8v8h-8zM181 81h8v8h-8zM191 81h8v8h-8zM201 81h8v8h-8zM211 81h8v8h-8zM221 81h8v8h-8zM231 81h8v8h-8zM241 81h8v8h-8zM251 81h8v8h-8zM111 91h8v8h-8zM121 91h8v8h-8zM131 91h8v8h-8zM141 91h8v8h-8zM151 91h8v8h-8zM161 91h8v8h-8zM171 91h8v8h-8zM181 91h8v8h-8zM191 91h8v8h-8zM201 91h8v8h-8zM211 91h8v8h-8zM221 91h8v8h-8zM231 91h8v8h-8zM241 91h8v8h-8zM251 91h8v8h-8zM261 91h8v8h-8zM271 91h8v8h-8zM281 91h8v8h-8zM291 91h8v8h-8zM301 91h8v8h-8zM321 91h8v8h-8zM331 91h8v8h-8zM341 91h8v8h-8zM351 91h8v8h-8zM111 101h8v8h-8zM121 101h8v8h-8zM131 101h8v8h-8zM141 101h8v8h-8zM151 101h8v8h-8zM161 101h8v8h-8zM171 101h8v8h-8zM181 101h8v8h-8zM191 101h8v8h-8zM201 101h8v8h-8zM211 101h8v8h-8zM221 101h8v8h-8zM231 101h8v8h-8zM241 101h8v8h-8zM251 101h8v8h-8zM261 101h8v8h-8zM271 101h8v8h-8zM281 101h8v8h-8zM291 101h8v8h-8zM301 101h8v8h-8zM311 101h8v8h-8zM321 101h8v8h-8zM331 101h8v8h-8zM341 101h8v8h-8zM351 101h8v8h-8zM361 101h8v8h-8zM111 111h8v8h-8zM121 111h8v8h-8zM131 111h8v8h-8zM141 111h8v8h-8zM151 111h8v8h-8zM161 111h8v8h-8zM171 111h8v8h-8zM181 111h8v8h-8zM191 111h8v8h-8zM201 111h8v8h-8zM211 111h8v8h-8zM221 111h8v8h-8zM231 111h8v8h-8zM241 111h8v8h-8zM251 111h8v8h-8zM261 111h8v8h-8zM271 111h8v8h-8zM281 111h8v8h-8zM291 111h8v8h-8zM301 111h8v8h-8zM311 111h8v8h-8zM321 111h8v8h-8zM331 111h8v8h-8zM341 111h8v8h-8zM351 111h8v8h-8zM361 111h8v8h-8zM371 111h8v8h-8zM111 121h8v8h-8zM121 121h8v8h-8zM131 121h8v8h-8zM141 121h8v8h-8zM151 121h8v8h-8zM161 121h8v8h-8zM171 121h8v8h-8zM181 121h8v8h-8zM191 121h8v8h-8zM201 121h8v8h-8zM211 121h8v8h-8zM221 121h8v8h-8zM231 121h8v8h-8zM241 121h8v8h-8zM251 121h8v8h-8zM261 121h8v8h-8zM271 121h8v8h-8zM281 121h8v8h-8zM291 121h8v8h-8zM311 121h8v8h-8zM321 121h8v8h-8zM331 121h8v8h-8zM341 121h8v8h-8zM351 121h8v8h-8zM361 121h8v8h-8zM371 121h8v8h-8zM111 131h8v8h-8zM121 131h8v8h-8zM131 131h8v8h-8zM141 131h8v8h-8zM151 131h8v8h-8zM161 131h8v8h-8zM171 131h8v8h-8zM181 131h8v8h-8zM191 131h8v8h-8zM201 131h8v8h-8zM211 131h8v8h-8zM221 131h8v8h-8zM231 131h8v8h-8zM241 131h8v8h-8zM251 131h8v8h-8zM261 131h8v8h-8zM271 131h8v8h-8zM281 131h8v8h-8zM291 131h8v8h-8zM301 131h8v8h-8zM311 131h8v8h-8zM321 131h8v8h-8zM331 131h8v8h-8zM341 131h8v8h-8zM351 131h8v8h-8zM361 131h8v8h-8zM371 131h8v8h-8zM111 141h8v8h-8zM121 141h8v8h-8zM131 141h8v8h-8zM141 141h8v8h-8zM151 141h8v8h-8zM161 141h8v8h-8zM171 141h8v8h-8zM181 141h8v8h-8zM191 141h8v8h-8zM201 141h8v8h-8zM211 141h8v8h-8zM221 141h8v8h-8zM231 141h8v8h-8zM241 141h8v8h-8zM251 141h8v8h-8zM261 141h8v8h-8zM271 141h8v8h-8zM281 141h8v8h-8zM291 141h8v8h-8zM301 141h8v8h-8zM311 141h8v8h-8zM321 141h8v8h-8zM331 141h8v8h-8zM341 141h8v8h-8zM351 141h8v8h-8zM361 141h8v8h-8zM371 141h8v8h-8zM111 151h8v8h-8zM121 151h8v8h-8zM131 151h8v8h-8zM141 151h8v8h-8zM151 151h8v8h-8zM161 151h8v8h-8zM171 151h8v8h-8zM181 151h8v8h-8zM191 151h8v8h-8zM201 151h8v8h-8zM211 151h8v8h-8zM221 151h8v8h-8zM231 151h8v8h-8zM241 151h8v8h-8zM251 151h8v8h-8zM261 151h8v8h-8zM271 151h8v8h-8zM281 151h8v8h-8zM291 151h8v8h-8zM301 151h8v8h-8zM311 151h8v8h-8zM321 151h8v8h-8zM331 151h8v8h-8zM341 151h8v8h-8zM351 151h8v8h-8zM361 151h8v8h-8zM371 151h8v8h-8zM1 161h8v8h-8zM11 161h8v8h-8zM21 161h8v8h-8zM31 161h8v8h-8zM41 161h8v8h-8zM51 161h8v8h-8zM61 161h8v8h-8zM71 161h8v8h-8zM81 161h8v8h-8zM91 161h8v8h-8zM101 161h8v8h-8zM111 161h8v8h-8zM121 161h8v8h-8zM131 161h8v8h-8zM141 161h8v8h-8zM151 161h8v8h-8zM161 161h8v8h-8zM171 161h8v8h-8zM181 161h8v8h-8zM191 161h8v8h-8zM201 161h8v8h-8zM211 161h8v8h-8zM221 161h8v8h-8zM231 161h8v8h-8zM241 161h8v8h-8zM251 161h8v8h-8zM261 161h8v8h-8zM271 161h8v8h-8zM281 161h8v8h-8zM291 161h8v8h-8zM301 161h8v8h-8zM311 161h8v8h-8zM321 161h8v8h-8zM331 161h8v8h-8zM341 161h8v8h-8zM351 161h8v8h-8zM361 161h8v8h-8zM371 161h8v8h-8zM381 161h8v8h-8zM11 171h8v8h-8zM21 171h8v8h-8zM31 171h8v8h-8zM41 171h8v8h-8zM51 171h8v8h-8zM61 171h8v8h-8zM71 171h8v8h-8zM81 171h8v8h-8zM91 171h8v8h-8zM101 171h8v8h-8zM111 171h8v8h-8zM121 171h8v8h-8zM131 171h8v8h-8zM141 171h8v8h-8zM151 171h8v8h-8zM161 171h8v8h-8zM171 171h8v8h-8zM181 171h8v8h-8zM191 171h8v8h-8zM201 171h8v8h-8zM211 171h8v8h-8zM221 171h8v8h-8zM231 171h8v8h-8zM241 171h8v8h-8zM251 171h8v8h-8zM261 171h8v8h-8zM271 171h8v8h-8zM281 171h8v8h-8zM291 171h8v8h-8zM301 171h8v8h-8zM311 171h8v8h-8zM321 171h8v8h-8zM331 171h8v8h-8zM341 171h8v8h-8zM351 171h8v8h-8zM361 171h8v8h-8zM371 171h8v8h-8zM381 171h8v8h-8zM21 181h8v8h-8zM31 181h8v8h-8zM41 181h8v8h-8zM51 181h8v8h-8zM61 181h8v8h-8zM71 181h8v8h-8zM81 181h8v8h-8zM91 181h8v8h-8zM101 181h8v8h-8zM111 181h8v8h-8zM121 181h8v8h-8zM131 181h8v8h-8zM141 181h8v8h-8zM151 181h8v8h-8zM161 181h8v8h-8zM171 181h8v8h-8zM181 181h8v8h-8zM191 181h8v8h-8zM201 181h8v8h-8zM211 181h8v8h-8zM221 181h8v8h-8zM231 181h8v8h-8zM241 181h8v8h-8zM251 181h8v8h-8zM261 181h8v8h-8zM271 181h8v8h-8zM281 181h8v8h-8zM291 181h8v8h-8zM301 181h8v8h-8zM311 181h8v8h-8zM321 181h8v8h-8zM331 181h8v8h-8zM341 181h8v8h-8zM351 181h8v8h-8zM361 181h8v8h-8zM371 181h8v8h-8zM381 181h8v8h-8zM391 181h8v8h-8zM31 191h8v8h-8zM41 191h8v8h-8zM51 191h8v8h-8zM61 191h8v8h-8zM71 191h8v8h-8zM81 191h8v8h-8zM91 191h8v8h-8zM101 191h8v8h-8zM111 191h8v8h-8zM121 191h8v8h-8zM131 191h8v8h-8zM141 191h8v8h-8zM151 191h8v8h-8zM161 191h8v8h-8zM171 191h8v8h-8zM181 191h8v8h-8zM191 191h8v8h-8zM201 191h8v8h-8zM211 191h8v8h-8zM221 191h8v8h-8zM231 191h8v8h-8zM241 191h8v8h-8zM251 191h8v8h-8zM261 191h8v8h-8zM271 191h8v8h-8zM281 191h8v8h-8zM291 191h8v8h-8zM301 191h8v8h-8zM311 191h8v8h-8zM321 191h8v8h-8zM331 191h8v8h-8zM341 191h8v8h-8zM351 191h8v8h-8zM361 191h8v8h-8zM371 191h8v8h-8zM381 191h8v8h-8zM391 191h8v8h-8zM51 201h8v8h-8zM61 201h8v8h-8zM71 201h8v8h-8zM81 201h8v8h-8zM91 201h8v8h-8zM101 201h8v8h-8zM111 201h8v8h-8zM121 201h8v8h-8zM131 201h8v8h-8zM141 201h8v8h-8zM151 201h8v8h-8zM161 201h8v8h-8zM171 201h8v8h-8zM181 201h8v8h-8zM191 201h8v8h-8zM201 201h8v8h-8zM211 201h8v8h-8zM221 201h8v8h-8zM231 201h8v8h-8zM241 201h8v8h-8zM251 201h8v8h-8zM261 201h8v8h-8zM271 201h8v8h-8zM281 201h8v8h-8zM291 201h8v8h-8zM301 201h8v8h-8zM311 201h8v8h-8zM321 201h8v8h-8zM331 201h8v8h-8zM341 201h8v8h-8zM351 201h8v8h-8zM361 201h8v8h-8zM371 201h8v8h-8zM381 201h8v8h-8zM391 201h8v8h-8zM51 211h8v8h-8zM61 211h8v8h-8zM71 211h8v8h-8zM81 211h8v8h-8zM91 211h8v8h-8zM101 211h8v8h-8zM111 211h8v8h-8zM121 211h8v8h-8zM131 211h8v8h-8zM141 211h8v8h-8zM151 211h8v8h-8zM161 211h8v8h-8zM171 211h8v8h-8zM181 211h8v8h-8zM191 211h8v8h-8zM201 211h8v8h-8zM211 211h8v8h-8zM221 211h8v8h-8zM231 211h8v8h-8zM241 211h8v8h-8zM251 211h8v8h-8zM261 211h8v8h-8zM271 211h8v8h-8zM281 211h8v8h-8zM291 211h8v8h-8zM301 211h8v8h-8zM311 211h8v8h-8zM321 211h8v8h-8zM331 211h8v8h-8zM341 211h8v8h-8zM351 211h8v8h-8zM361 211h8v8h-8zM371 211h8v8h-8zM381 211h8v8h-8zM61 221h8v8h-8zM71 221h8v8h-8zM81 221h8v8h-8zM91 221h8v8h-8zM101 221h8v8h-8zM111 221h8v8h-8zM121 221h8v8h-8zM131 221h8v8h-8zM141 221h8v8h-8zM151 221h8v8h-8zM161 221h8v8h-8zM171 221h8v8h-8zM181 221h8v8h-8zM191 221h8v8h-8zM201 221h8v8h-8zM211 221h8v8h-8zM221 221h8v8h-8zM231 221h8v8h-8zM241 221h8v8h-8zM251 221h8v8h-8zM261 221h8v8h-8zM271 221h8v8h-8zM281 221h8v8h-8zM291 221h8v8h-8zM301 221h8v8h-8zM311 221h8v8h-8zM321 221h8v8h-8zM331 221h8v8h-8zM341 221h8v8h-8zM351 221h8v8h-8zM361 221h8v8h-8zM371 221h8v8h-8zM381 221h8v8h-8zM61 231h8v8h-8zM71 231h8v8h-8zM81 231h8v8h-8zM91 231h8v8h-8zM101 231h8v8h-8zM111 231h8v8h-8zM121 231h8v8h-8zM131 231h8v8h-8zM141 231h8v8h-8zM151 231h8v8h-8zM161 231h8v8h-8zM171 231h8v8h-8zM181 231h8v8h-8zM191 231h8v8h-8zM201 231h8v8h-8zM211 231h8v8h-8zM221 231h8v8h-8zM231 231h8v8h-8zM241 231h8v8h-8zM251 231h8v8h-8zM261 231h8v8h-8zM271 231h8v8h-8zM281 231h8v8h-8zM291 231h8v8h-8zM301 231h8v8h-8zM311 231h8v8h-8zM321 231h8v8h-8zM331 231h8v8h-8zM341 231h8v8h-8zM351 231h8v8h-8zM361 231h8v8h-8zM371 231h8v8h-8zM381 231h8v8h-8zM71 241h8v8h-8zM81 241h8v8h-8zM91 241h8v8h-8zM101 241h8v8h-8zM111 241h8v8h-8zM161 241h8v8h-8zM171 241h8v8h-8zM181 241h8v8h-8zM191 241h8v8h-8zM201 241h8v8h-8zM211 241h8v8h-8zM221 241h8v8h-8zM231 241h8v8h-8zM241 241h8v8h-8zM251 241h8v8h-8zM261 241h8v8h-8zM271 241h8v8h-8zM281 241h8v8h-8zM291 241h8v8h-8zM301 241h8v8h-8zM311 241h8v8h-8zM321 241h8v8h-8zM331 241h8v8h-8zM341 241h8v8h-8zM351 241h8v8h-8zM361 241h8v8h-8zM371 241h8v8h-8zM81 251h8v8h-8zM91 251h8v8h-8zM101 251h8v8h-8zM111 251h8v8h-8zM171 251h8v8h-8zM181 251h8v8h-8zM191 251h8v8h-8zM201 251h8v8h-8zM211 251h8v8h-8zM221 251h8v8h-8zM231 251h8v8h-8zM241 251h8v8h-8zM251 251h8v8h-8zM261 251h8v8h-8zM271 251h8v8h-8zM281 251h8v8h-8zM291 251h8v8h-8zM301 251h8v8h-8zM311 251h8v8h-8zM321 251h8v8h-8zM331 251h8v8h-8zM341 251h8v8h-8zM351 251h8v8h-8zM101 261h8v8h-8zM181 261h8v8h-8zM191 261h8v8h-8zM201 261h8v8h-8zM211 261h8v8h-8zM221 261h8v8h-8zM231 261h8v8h-8zM241 261h8v8h-8zM251 261h8v8h-8zM261 261h8v8h-8zM271 261h8v8h-8zM281 261h8v8h-8zM291 261h8v8h-8zM301 261h8v8h-8zM311 261h8v8h-8zM321 261h8v8h-8zM331 261h8v8h-8zM341 261h8v8h-8zM191 271h8v8h-8zM201 271h8v8h-8zM211 271h8v8h-8zM221 271h8v8h-8zM231 271h8v8h-8zM241 271h8v8h-8zM251 271h8v8h-8zM261 271h8v8h-8zM271 271h8v8h-8zM281 271h8v8h-8zM291 271h8v8h-8zM301 271h8v8h-8zM311 271h8v8h-8zM321 271h8v8h-8zM331 271h8v8h-8zM191 281h8v8h-8zM201 281h8v8h-8zM211 281h8v8h-8zM221 281h8v8h-8zM231 281h8v8h-8zM241 281h8v8h-8zM251 281h8v8h-8zM261 281h8v8h-8zM271 281h8v8h-8zM281 281h8v8h-8zM291 281h8v8h-8zM301 281h8v8h-8zM201 291h8v8h-8zM211 291h8v8h-8zM221 291h8v8h-8zM231 291h8v8h-8zM241 291h8v8h-8zM251 291h8v8h-8zM261 291h8v8h-8zM271 291h8v8h-8zM281 291h8v8h-8zM291 291h8v8h-8zM201 301h8v8h-8zM211 301h8v8h-8zM221 301h8v8h-8zM231 301h8v8h-8zM241 301h8v8h-8zM251 301h8v8h-8zM261 301h8v8h-8zM271 301h8v8h-8zM281 301h8v8h-8zM211 311h8v8h-8zM221 311h8v8h-8zM231 311h8v8h-8zM241 311h8v8h-8zM251 311h8v8h-8zM261 311h8v8h-8zM271 311h8v8h-8zM281 311h8v8h-8zM221 321h8v8h-8zM231 321h8v8h-8zM241 321h8v8h-8zM251 321h8v8h-8zM261 321h8v8h-8zM271 321h8v8h-8zM221 331h8v8h-8zM231 331h8v8h-8zM241 331h8v8h-8zM251 331h8v8h-8zM261 331h8v8h-8zM271 331h8v8h-8zM231 341h8v8h-8zM241 341h8v8h-8zM251 341h8v8h-8zM261 341h8v8h-8zM271 341h8v8h-8zM231 351h8v8h-8zM241 351h8v8h-8zM251 351h8v8h-8zM261 351h8v8h-8zM271 351h8v8h-8zM241 361h8v8h-8zM251 361h8v8h-8zM261 361h8v8h-8zM271 361h8v8h-8zM281 371h8v8h-8z"/>
+      <path class="utd-ring" d="M291 111h28v28h-28z"/>
+      <path class="utd" d="M301 121h8v8h-8z"/>
+      <text class="utd-label" x="285" y="128" text-anchor="end">UT DALLAS</text>
+    </svg>
+    <div class="wrap">
+      <button class="mark" type="button" aria-label="HCC mark. Turn it a quarter to read UTD." title="Turn me: HCC / UTD">
+        <svg><use href="#hcc-mark"/></svg>
+      </button>
+      <div>
+        <p class="eyebrow">THE UNIVERSITY OF TEXAS AT DALLAS</p>
+        <h1>Human-<br>Centered<br><span>Computing</span></h1>
+        <p class="lead"><strong>HCC @ UT Dallas</strong> is a grassroots alliance of faculty, students, and researchers interested in Human-Centered Computing at The University of Texas at Dallas.</p>
+        <p class="lead">Our mission is to bring together an interdisciplinary group of people to share ideas, collaborate on research, and advance teaching on the interaction between people, design, and technology.</p>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section id="people">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>PEOPLE</h2>
+          <span class="count">9 faculty</span>
+        </div>
+
+        <ol class="people">
+
+          <li class="person">
+            <span class="idx">01</span>
+            <div class="avatar"><img src="img/rawan-alghofaili.jpg" alt="Rawan Alghofaili" loading="lazy"></div>
+            <div>
+              <h3 class="name"><a href="https://rawanmg.com/">Rawan Alghofaili</a></h3>
+              <p class="role">Assistant Professor, Computer Science · HeXD Lab</p>
+              <ul class="tags"><li>HCI</li><li>AR/VR</li></ul>
+              <p class="bio">Builds extended reality systems that respond to users, their activities, and their surroundings, through adaptive interfaces, behavioral modeling, and eye tracking.</p>
+              <a class="site" href="https://rawanmg.com/">rawanmg.com</a>
+            </div>
+          </li>
+
+          <li class="person">
+            <span class="idx">02</span>
+            <div class="avatar"><img src="img/yi-ding.jpg" alt="Yi Ding" loading="lazy"></div>
+            <div>
+              <h3 class="name"><a href="https://yi-ding.me/">Yi Ding</a></h3>
+              <p class="role">Assistant Professor, Computer Science</p>
+              <ul class="tags"><li>Ubicomp</li><li>Mobile Sensing</li></ul>
+              <p class="bio">Builds perceptive mobile AI systems that sense and understand the physical environment and human behavior, at the intersection of mobile computing, multimodal sensing, and machine learning.</p>
+              <a class="site" href="https://yi-ding.me/">yi-ding.me</a>
+            </div>
+          </li>
+
+          <li class="person">
+            <span class="idx">03</span>
+            <div class="avatar"><img src="img/xiaohu-guo.jpg" alt="Xiaohu Guo" loading="lazy"></div>
+            <div>
+              <h3 class="name"><a href="https://personal.utdallas.edu/~xguo/">Xiaohu Guo</a></h3>
+              <p class="role">Professor, Computer Science</p>
+              <ul class="tags"><li>Computer Graphics</li><li>Geometric Modeling</li></ul>
+              <p class="bio">Works across computer graphics, computer vision, and medical imaging, with an emphasis on geometric modeling and processing: 3D generative models, 3D reconstruction, and human body and face modeling.</p>
+              <a class="site" href="https://personal.utdallas.edu/~xguo/">personal.utdallas.edu/~xguo</a>
+            </div>
+          </li>
+
+          <li class="person">
+            <span class="idx">04</span>
+            <div class="avatar"><img src="img/liang-he.jpg" alt="Liang He" loading="lazy"></div>
+            <div>
+              <h3 class="name"><a href="https://lianghe.me/">Liang He</a></h3>
+              <p class="role">Assistant Professor, Computer Science · DE4M Lab</p>
+              <ul class="tags"><li>HCI</li><li>Fabrication</li></ul>
+              <p class="bio">Works on digital fabrication: new pipelines, techniques, and devices that combine computational and physical intelligence, for making, haptics, accessibility, and education.</p>
+              <a class="site" href="https://lianghe.me/">lianghe.me</a>
+            </div>
+          </li>
+
+          <li class="person">
+            <span class="idx">05</span>
+            <div class="avatar"><img src="img/blaine-hoak.jpg" alt="Blaine Hoak" loading="lazy"></div>
+            <div>
+              <h3 class="name"><a href="https://hoak.me/">Blaine Hoak</a></h3>
+              <p class="role">Assistant Professor, Computer Science · IRIS Lab</p>
+              <ul class="tags"><li>Security</li><li>Privacy</li><li>Trustworthy AI</li></ul>
+              <p class="bio">Evaluates and advances the trustworthiness of AI systems, studying how machine learning models differ from the human visual system and what that means for robustness and security.</p>
+              <a class="site" href="https://hoak.me/">hoak.me</a>
+            </div>
+          </li>
+
+          <li class="person">
+            <span class="idx">06</span>
+            <div class="avatar"><img src="img/yapeng-tian.jpg" alt="Yapeng Tian" loading="lazy"></div>
+            <div>
+              <h3 class="name"><a href="https://www.yapengtian.com/">Yapeng Tian</a></h3>
+              <p class="role">Assistant Professor, Computer Science · CVMC Lab</p>
+              <ul class="tags"><li>Computer Vision</li><li>Social Interaction</li><li>Multimodal ML</li></ul>
+              <p class="bio">Works on computer vision, computer audition, and multimodal machine learning, spanning multimodal understanding and generation and social and physical intelligence.</p>
+              <a class="site" href="https://www.yapengtian.com/">yapengtian.com</a>
+            </div>
+          </li>
+
+          <li class="person">
+            <span class="idx">07</span>
+            <div class="avatar"><img src="img/yu-xiang.jpg" alt="Yu Xiang" loading="lazy"></div>
+            <div>
+              <h3 class="name"><a href="https://yuxng.github.io/">Yu Xiang</a></h3>
+              <p class="role">Assistant Professor, Computer Science · Intelligent Robotics and Vision Lab</p>
+              <ul class="tags"><li>Robotics</li><li>Robot Perception</li></ul>
+              <p class="bio">Studies how robots can understand their 3D environment from sensing and carry out real-world tasks, integrating perception, planning, and control.</p>
+              <a class="site" href="https://yuxng.github.io/">yuxng.github.io</a>
+            </div>
+          </li>
+
+          <li class="person">
+            <span class="idx">08</span>
+            <div class="avatar"><img src="img/congyi-zhang.jpg" alt="Congyi Zhang" loading="lazy"></div>
+            <div>
+              <h3 class="name"><a href="https://cong-yi.github.io/">Congyi Zhang</a></h3>
+              <p class="role">Assistant Professor, Computer Science</p>
+              <ul class="tags"><li>Computer Graphics</li><li>3D Content</li></ul>
+              <p class="bio">Works on neural shape representation, AI for 3D content generation, and 3D reconstruction.</p>
+              <a class="site" href="https://cong-yi.github.io/">cong-yi.github.io</a>
+            </div>
+          </li>
+
+          <li class="person">
+            <span class="idx">09</span>
+            <div class="avatar"><img src="img/hao-zhou.jpg" alt="Hao Zhou" loading="lazy"></div>
+            <div>
+              <h3 class="name"><a href="https://hzhou3.github.io/">Hao Zhou</a></h3>
+              <p class="role">Assistant Professor, Computer Science · Human-Aware Intelligence Lab</p>
+              <ul class="tags"><li>Ubicomp</li><li>Wearables</li><li>Health</li></ul>
+              <p class="bio">Develops AI-powered wearable systems that sense and understand human behavior and health.</p>
+              <a class="site" href="https://hzhou3.github.io/">hzhou3.github.io</a>
+            </div>
+          </li>
+
+        </ol>
+      </div>
+    </section>
+
+    <section id="students" class="students-section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>PHD STUDENTS</h2>
+          <span class="count">29 students</span>
+        </div>
+
+        <ul class="legend" aria-label="Labs">
+          <li><i class="lab lab-hexd"></i>HeXD Lab</li>
+          <li><i class="lab lab-ding"></i>Ding Group</li>
+          <li><i class="lab lab-guo"></i>Guo Group</li>
+          <li><i class="lab lab-de4m"></i>DE4M Lab</li>
+          <li><i class="lab lab-iris"></i>IRIS Lab</li>
+          <li><i class="lab lab-cvmc"></i>CVMC Lab</li>
+          <li><i class="lab lab-irvl"></i>IRVL</li>
+        </ul>
+
+        <ul class="students">
+          <li class="student">
+            <div class="avatar"><img src="img/students/sai-haneesh-allu.jpg" alt="Sai Haneesh Allu" loading="lazy"></div>
+            <span class="sname"><i class="lab lab-irvl" title="IRVL"></i><a href="https://saihaneeshallu.github.io/" target="_blank" rel="noopener">Sai Haneesh Allu</a><span class="sr-only">, IRVL</span></span>
+          </li>
+          <li class="student">
+            <div class="avatar"><img src="img/students/luis-felipe-casas-murillo.jpg" alt="Luis Felipe Casas Murillo" loading="lazy"></div>
+            <span class="sname"><i class="lab lab-irvl" title="IRVL"></i><a href="https://lfcasas71.wixsite.com/luis-felipe-casas" target="_blank" rel="noopener">Luis Felipe Casas Murillo</a><span class="sr-only">, IRVL</span></span>
+          </li>
+          <li class="student">
+            <div class="avatar"><img src="img/students/zijun-cui.jpg" alt="Zijun Cui" loading="lazy"></div>
+            <span class="sname"><i class="lab lab-cvmc" title="CVMC Lab"></i><a href="https://zijuncui.com/" target="_blank" rel="noopener">Zijun Cui</a><span class="sr-only">, CVMC Lab</span></span>
+          </li>
+          <li class="student">
+            <div class="avatar"><img src="img/students/charles-dardaman.jpg" alt="Charles Dardaman" loading="lazy"></div>
+            <span class="sname"><i class="lab lab-iris" title="IRIS Lab"></i><a href="https://charles.dardaman.com" target="_blank" rel="noopener">Charles Dardaman</a><span class="sr-only">, IRIS Lab</span></span>
+          </li>
+          <li class="student">
+            <div class="avatar blank" aria-hidden="true"><svg><use href="#hcc-mark"/></svg><span>SD</span></div>
+            <span class="sname"><i class="lab lab-cvmc" title="CVMC Lab"></i>Shijian Deng<span class="sr-only">, CVMC Lab</span></span>
+          </li>
+          <li class="student">
+            <div class="avatar blank" aria-hidden="true"><svg><use href="#hcc-mark"/></svg><span>TF</span></div>
+            <span class="sname"><i class="lab lab-ding" title="Ding Group"></i>Tianyu Fang<span class="sr-only">, Ding Group</span></span>
+          </li>
+          <li class="student">
+            <div class="avatar"><img src="img/students/difan-jia.jpg" alt="Difan (Bobby) Jia" loading="lazy"></div>
+            <span class="sname"><i class="lab lab-de4m" title="DE4M Lab"></i><a href="https://dearbobby9.github.io/" target="_blank" rel="noopener">Difan (Bobby) Jia</a><span class="sr-only">, DE4M Lab</span></span>
+          </li>
+          <li class="student">
+            <div class="avatar blank" aria-hidden="true"><svg><use href="#hcc-mark"/></svg><span>AK</span></div>
+            <span class="sname"><i class="lab lab-guo" title="Guo Group"></i>Alireza Khatami<span class="sr-only">, Guo Group</span></span>
+          </li>
+          <li class="student">
+            <div class="avatar"><img src="img/students/saksham-singh-kushwaha.jpg" alt="Saksham Singh Kushwaha" loading="lazy"></div>
+            <span class="sname"><i class="lab lab-cvmc" title="CVMC Lab"></i><a href="https://sakshamsingh1.github.io/" target="_blank" rel="noopener">Saksham Singh Kushwaha</a><span class="sr-only">, CVMC Lab</span></span>
+          </li>
+          <li class="student">
+            <div class="avatar"><img src="img/students/jia-li.jpg" alt="Jia Li" loading="lazy"></div>
+            <span class="sname"><i class="lab lab-cvmc" title="CVMC Lab"></i><a href="https://jiali-home.github.io/" target="_blank" rel="noopener">Jia Li</a><span class="sr-only">, CVMC Lab</span></span>
+          </li>
+          <li class="student">
+            <div class="avatar"><img src="img/students/xinpeng-li.jpg" alt="Xinpeng Li" loading="lazy"></div>
+            <span class="sname"><i class="lab lab-cvmc" title="CVMC Lab"></i><a href="https://sampson-lee.github.io/" target="_blank" rel="noopener">Xinpeng Li</a><span class="sr-only">, CVMC Lab</span></span>
+          </li>
+          <li class="student">
+            <div class="avatar"><img src="img/students/yuan-li.jpg" alt="Yuan Li" loading="lazy"></div>
+            <span class="sname"><i class="lab lab-guo" title="Guo Group"></i><a href="https://lidan233.github.io/" target="_blank" rel="noopener">Yuan Li</a><span class="sr-only">, Guo Group</span></span>
+          </li>
+          <li class="student">
+            <div class="avatar"><img src="img/students/ziqi-liu.jpg" alt="Ziqi Liu" loading="lazy"></div>
+            <span class="sname"><i class="lab lab-ding" title="Ding Group"></i><a href="https://ziqiliulab.github.io/" target="_blank" rel="noopener">Ziqi Liu</a><span class="sr-only">, Ding Group</span></span>
+          </li>
+          <li class="student">
+            <div class="avatar"><img src="img/students/abhirup-mukherjee.jpg" alt="Abhirup Mukherjee" loading="lazy"></div>
+            <span class="sname"><i class="lab lab-iris" title="IRIS Lab"></i><a href="https://themukherjee.com" target="_blank" rel="noopener">Abhirup Mukherjee</a><span class="sr-only">, IRIS Lab</span></span>
+          </li>
+          <li class="student">
+            <div class="avatar"><img src="img/students/jishnu-jaykumar-padalunkal.jpg" alt="Jishnu Jaykumar Padalunkal" loading="lazy"></div>
+            <span class="sname"><i class="lab lab-irvl" title="IRVL"></i><a href="https://jishnujayakumar.github.io/" target="_blank" rel="noopener">Jishnu Jaykumar Padalunkal</a><span class="sr-only">, IRVL</span></span>
+          </li>
+          <li class="student">
+            <div class="avatar"><img src="img/students/xulong-tang.jpg" alt="Ben (Xulong) Tang" loading="lazy"></div>
+            <span class="sname"><i class="lab lab-hexd" title="HeXD Lab"></i><a href="https://xulongt.github.io/" target="_blank" rel="noopener">Ben (Xulong) Tang</a><span class="sr-only">, HeXD Lab</span></span>
+          </li>
+          <li class="student">
+            <div class="avatar blank" aria-hidden="true"><svg><use href="#hcc-mark"/></svg><span>SV</span></div>
+            <span class="sname"><i class="lab lab-cvmc" title="CVMC Lab"></i>Siva Sai Nagender Vasireddy<span class="sr-only">, CVMC Lab</span></span>
+          </li>
+          <li class="student">
+            <div class="avatar"><img src="img/students/jikai-wang.jpg" alt="Jikai Wang" loading="lazy"></div>
+            <span class="sname"><i class="lab lab-guo" title="Guo Group"></i><i class="lab lab-irvl" title="IRVL"></i>Jikai Wang<span class="sr-only">, Guo Group and IRVL</span></span>
+          </li>
+          <li class="student">
+            <div class="avatar"><img src="img/students/yuxiao-wang.jpg" alt="Yuxiao Wang" loading="lazy"></div>
+            <span class="sname"><i class="lab lab-hexd" title="HeXD Lab"></i>Yuxiao Wang<span class="sr-only">, HeXD Lab</span></span>
+          </li>
+          <li class="student">
+            <div class="avatar blank" aria-hidden="true"><svg><use href="#hcc-mark"/></svg><span>ZW</span></div>
+            <span class="sname"><i class="lab lab-guo" title="Guo Group"></i>Zilong Wang<span class="sr-only">, Guo Group</span></span>
+          </li>
+          <li class="student">
+            <div class="avatar"><img src="img/students/yili-wen.jpg" alt="Yili (Angel) Wen" loading="lazy"></div>
+            <span class="sname"><i class="lab lab-de4m" title="DE4M Lab"></i><a href="https://yilis-portfolio.webflow.io/" target="_blank" rel="noopener">Yili (Angel) Wen</a><span class="sr-only">, DE4M Lab</span></span>
+          </li>
+          <li class="student">
+            <div class="avatar blank" aria-hidden="true"><svg><use href="#hcc-mark"/></svg><span>LX</span></div>
+            <span class="sname"><i class="lab lab-cvmc" title="CVMC Lab"></i>Lujing Xie<span class="sr-only">, CVMC Lab</span></span>
+          </li>
+          <li class="student">
+            <div class="avatar"><img src="img/students/zexin-xu.jpg" alt="Zexin Xu" loading="lazy"></div>
+            <span class="sname"><i class="lab lab-cvmc" title="CVMC Lab"></i><a href="https://zexinxu.com/" target="_blank" rel="noopener">Zexin Xu</a><span class="sr-only">, CVMC Lab</span></span>
+          </li>
+          <li class="student">
+            <div class="avatar blank" aria-hidden="true"><svg><use href="#hcc-mark"/></svg><span>XY</span></div>
+            <span class="sname"><i class="lab lab-ding" title="Ding Group"></i>Xiao Yan<span class="sr-only">, Ding Group</span></span>
+          </li>
+          <li class="student">
+            <div class="avatar"><img src="img/students/xiaoman-yang.jpg" alt="Xiaoman Yang" loading="lazy"></div>
+            <span class="sname"><i class="lab lab-de4m" title="DE4M Lab"></i><a href="https://www.xiaomanyang.com/" target="_blank" rel="noopener">Xiaoman Yang</a><span class="sr-only">, DE4M Lab</span></span>
+          </li>
+          <li class="student">
+            <div class="avatar"><img src="img/students/eun-yeo.jpg" alt="Eun Yeo" loading="lazy"></div>
+            <span class="sname"><i class="lab lab-hexd" title="HeXD Lab"></i>Eun Yeo<span class="sr-only">, HeXD Lab</span></span>
+          </li>
+          <li class="student">
+            <div class="avatar"><img src="img/students/jiahui-zhang.jpg" alt="Jiahui Zhang" loading="lazy"></div>
+            <span class="sname"><i class="lab lab-irvl" title="IRVL"></i><a href="https://jiahui-3205.github.io/" target="_blank" rel="noopener">Jiahui Zhang</a><span class="sr-only">, IRVL</span></span>
+          </li>
+          <li class="student">
+            <div class="avatar"><img src="img/students/qifan-zhang.jpg" alt="Qifan Zhang" loading="lazy"></div>
+            <span class="sname"><i class="lab lab-irvl" title="IRVL"></i><a href="https://qfantastic.github.io/" target="_blank" rel="noopener">Qifan Zhang</a><span class="sr-only">, IRVL</span></span>
+          </li>
+          <li class="student">
+            <div class="avatar"><img src="img/students/junke-zhao.jpg" alt="Junke Zhao" loading="lazy"></div>
+            <span class="sname"><i class="lab lab-de4m" title="DE4M Lab"></i><a href="https://junkezhao.design/" target="_blank" rel="noopener">Junke Zhao</a><span class="sr-only">, DE4M Lab</span></span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="community" class="about">
+      <div class="wrap">
+        <div class="section-head"><h2>COMMUNITY</h2></div>
+        <p>We are part of the wider HCI community in Texas. See <a href="https://hci-at-texas.github.io/" target="_blank" rel="noopener">HCI at Texas</a>, a directory of HCI faculty at Texas universities.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 HCC @ UT Dallas</span>
+      <span><a href="https://cs.utdallas.edu/">UT Dallas Computer Science</a> · <a href="https://hci-at-texas.github.io/" target="_blank" rel="noopener">HCI at Texas</a></span>
+    </div>
+  </footer>
+
+  <script>
+    // Tap the mark to turn it (hover does the same on a desktop).
+    document.querySelector('.mark').addEventListener('click', function () {
+      this.classList.toggle('turned');
+    });
+
+    // Night / daylight switch. The icon shows the mode it switches to.
+    (function () {
+      var root = document.documentElement;
+      var btn = document.querySelector('.theme-toggle');
+      function show() {
+        btn.setAttribute('aria-label', root.dataset.theme === 'light' ? 'Switch to night mode' : 'Switch to daylight mode');
+      }
+      btn.addEventListener('click', function () {
+        var next = root.dataset.theme === 'light' ? 'dark' : 'light';
+        if (next === 'light') root.dataset.theme = 'light'; else delete root.dataset.theme;
+        try { localStorage.setItem('hcc-theme', next); } catch (e) {}
+        show();
+      });
+      show();
+    })();
+  </script>
+</body>
+</html>

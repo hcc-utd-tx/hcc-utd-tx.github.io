@@ -1,0 +1,447 @@
+/* HCC @ UT Dallas */
+
+:root {
+  --bg: #0c0c0c;
+  --panel: #131313;
+  --line: #2a2a2a;
+  --text: #f2f2f2;
+  --dim: #9a9a9a;
+  --faint: #5c5c5c;
+  --accent: #ff8a1f;          /* UT Dallas orange, brightened for black */
+  --grid: rgba(255, 255, 255, 0.028);
+  --bar: rgba(12, 12, 12, 0.92);
+  --glow: rgba(255, 138, 31, 0.05);
+  --px: 4px;                  /* one "pixel" of the page */
+  --pixel-font: "Silkscreen", "Courier New", monospace;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+:root[data-theme="light"] {
+  --bg: #f4f2ec;
+  --panel: #e9e6dd;
+  --line: #cfcbc0;
+  --text: #151515;
+  --dim: #55534d;
+  --faint: #8d8a82;
+  --accent: #c24e00;
+  --grid: rgba(0, 0, 0, 0.04);
+  --bar: rgba(244, 242, 236, 0.92);
+  --glow: rgba(194, 78, 0, 0.07);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  /* faint pixel grid */
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+::selection { background: var(--accent); color: var(--bg); }
+
+.wrap {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- top bar ---------- */
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bar);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+}
+
+.bar .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+
+.bar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  font-family: var(--pixel-font);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+
+.bar-brand svg { width: 26px; height: 26px; fill: var(--text); }
+
+.bar nav { display: flex; align-items: center; gap: 22px; }
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: var(--text);
+  background: none;
+  border: 1px solid var(--line);
+  padding: 0;
+  cursor: pointer;
+}
+
+.theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* pixel sun in night mode, pixel moon in daylight mode */
+.theme-toggle svg { width: 16px; height: 16px; fill: currentColor; shape-rendering: crispEdges; }
+.theme-toggle .icon-moon { display: none; }
+:root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+:root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+
+.bar nav a {
+  font-family: var(--pixel-font);
+  font-size: 12px;
+  text-decoration: none;
+  color: var(--dim);
+}
+
+.bar nav a:hover { color: var(--accent); }
+
+/* ---------- hero ---------- */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 84px 0 72px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Texas, drawn in pixels, with one lit pixel where UT Dallas is */
+.hero-map {
+  position: absolute;
+  top: 50%;
+  right: max(12px, calc(50% - 580px));
+  height: 92%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.hero-map .tx { fill: var(--text); opacity: 0.085; }
+.hero-map .utd { fill: var(--accent); animation: blink 1.6s steps(1) infinite; }
+.hero-map .utd-ring { fill: none; stroke: var(--accent); stroke-width: 2; opacity: 0.55; }
+.hero-map .utd-label {
+  font-family: var(--pixel-font);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  fill: var(--accent);
+  opacity: 0.8;
+}
+
+.hero .wrap { position: relative; }
+
+.hero .wrap {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.mark {
+  display: block;
+  width: 230px;
+  height: 230px;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+.mark svg {
+  width: 100%;
+  height: 100%;
+  fill: var(--text);
+  transition: transform 0.45s steps(6);
+}
+
+/* a quarter turn counter-clockwise: HCC becomes UTD */
+.mark:hover svg,
+.mark:focus-visible svg,
+.mark.turned svg { transform: rotate(-90deg); }
+
+.mark:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+
+.eyebrow {
+  font-family: var(--pixel-font);
+  font-size: 12px;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  margin: 0 0 18px;
+}
+
+.hero h1 {
+  font-family: var(--pixel-font);
+  font-weight: 700;
+  font-size: clamp(30px, 5.4vw, 52px);
+  line-height: 1.08;
+  margin: 0 0 22px;
+  letter-spacing: -0.01em;
+}
+
+.hero h1 span { color: var(--accent); }
+
+.hero p.lead { margin: 0 0 14px; max-width: 56ch; color: var(--dim); }
+.hero p.lead:last-child { margin-bottom: 0; }
+.hero p.lead strong { color: var(--text); font-weight: 500; }
+
+@keyframes blink { 50% { opacity: 0.25; } }
+
+/* ---------- sections ---------- */
+
+section { padding: 64px 0; }
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+h2 {
+  font-family: var(--pixel-font);
+  font-weight: 400;
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  margin: 0;
+}
+
+h2::before { content: "> "; color: var(--accent); }
+
+.count { font-size: 12px; color: var(--faint); }
+
+/* ---------- people ---------- */
+
+.people { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+
+.person {
+  display: grid;
+  grid-template-columns: 40px 124px 1fr;
+  gap: 24px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+}
+
+.person > * { min-width: 0; }
+
+.person:hover { background: linear-gradient(90deg, var(--glow), transparent 70%); }
+
+.idx {
+  font-family: var(--pixel-font);
+  font-size: 12px;
+  color: var(--faint);
+  padding-top: 4px;
+}
+
+.person:hover .idx { color: var(--accent); }
+
+/* square photo with stepped (pixel) corners */
+.avatar {
+  width: 124px;
+  height: 124px;
+  background: var(--panel);
+  clip-path: polygon(
+    0 calc(var(--px) * 2), var(--px) calc(var(--px) * 2), var(--px) var(--px), calc(var(--px) * 2) var(--px), calc(var(--px) * 2) 0,
+    calc(100% - var(--px) * 2) 0, calc(100% - var(--px) * 2) var(--px), calc(100% - var(--px)) var(--px), calc(100% - var(--px)) calc(var(--px) * 2), 100% calc(var(--px) * 2),
+    100% calc(100% - var(--px) * 2), calc(100% - var(--px)) calc(100% - var(--px) * 2), calc(100% - var(--px)) calc(100% - var(--px)), calc(100% - var(--px) * 2) calc(100% - var(--px)), calc(100% - var(--px) * 2) 100%,
+    calc(var(--px) * 2) 100%, calc(var(--px) * 2) calc(100% - var(--px)), var(--px) calc(100% - var(--px)), var(--px) calc(100% - var(--px) * 2), 0 calc(100% - var(--px) * 2)
+  );
+}
+
+.avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.08);
+  transition: filter 0.2s;
+}
+
+.person:hover .avatar img { filter: none; }
+
+.avatar.blank {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--pixel-font);
+  font-size: 30px;
+  color: var(--faint);
+  border: 1px solid var(--line);
+}
+
+.name {
+  font-family: var(--pixel-font);
+  font-weight: 700;
+  font-size: 21px;
+  line-height: 1.2;
+  margin: 0 0 4px;
+}
+
+.name a { text-decoration: none; }
+.name a:hover { color: var(--accent); }
+
+.role { margin: 0 0 12px; font-size: 13px; color: var(--dim); }
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+
+.tags li {
+  font-size: 12px;
+  line-height: 1;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  color: var(--text);
+  background: var(--panel);
+}
+
+.bio { margin: 0 0 12px; font-size: 14px; color: var(--dim); max-width: 62ch; }
+
+.site {
+  font-size: 13px;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px dashed transparent;
+  word-break: break-all;
+}
+
+.site::before { content: "-> "; }
+.site:hover { border-bottom-color: var(--accent); }
+
+/* ---------- students ---------- */
+
+.students-section { border-top: 1px solid var(--line); }
+
+.legend {
+  list-style: none;
+  margin: 0 0 30px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 12px;
+  color: var(--dim);
+}
+
+.legend li { display: flex; align-items: center; }
+
+/* one coloured pixel per lab */
+.lab { display: inline-block; width: 8px; height: 8px; margin-right: 6px; flex: none; }
+.lab + .lab { margin-left: -3px; }
+.lab-hexd { background: #e5484d; }
+.lab-ding { background: #f5a524; }
+.lab-guo { background: #30a46c; }
+.lab-de4m { background: #12a5a5; }
+.lab-iris { background: #3e8ef7; }
+.lab-cvmc { background: #8e6cf0; }
+.lab-irvl { background: #e93d82; }
+
+.students {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+  gap: 26px 18px;
+}
+
+.student { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+
+.student .avatar { width: 88px; height: 88px; }
+.student .avatar img { object-position: center 25%; }
+.student:hover .avatar img { filter: none; }
+/* no photo yet: a dim HCC mark with the student's initials under it */
+.student .avatar.blank {
+  flex-direction: column;
+  gap: 5px;
+  border: 0;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--dim);
+}
+.student .avatar.blank svg { width: 42px; height: 42px; fill: var(--text); opacity: 0.22; }
+
+.sname { font-size: 13px; line-height: 1.35; color: var(--text); }
+.sname a { color: inherit; text-decoration: none; border-bottom: 1px dashed var(--faint); }
+.sname a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- about ---------- */
+
+.about { border-top: 1px solid var(--line); }
+
+.about p { max-width: 68ch; color: var(--dim); margin: 0 0 16px; }
+.about p strong { color: var(--text); font-weight: 500; }
+.about a { color: var(--accent); text-decoration: none; border-bottom: 1px dashed var(--accent); }
+.about a:hover { border-bottom-style: solid; }
+
+/* ---------- footer ---------- */
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 28px 0 40px;
+  font-size: 12px;
+  color: var(--faint);
+}
+
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+footer a { color: var(--dim); text-decoration: none; }
+footer a:hover { color: var(--accent); }
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 720px) {
+  .hero { padding: 56px 0 48px; }
+  .hero .wrap { grid-template-columns: 1fr; gap: 32px; }
+  .mark { width: 168px; height: 168px; }
+  .hero-map { height: 300px; top: 170px; right: -40px; }
+  .person { grid-template-columns: 96px 1fr; gap: 18px; }
+  .idx { display: none; }
+  .avatar { width: 96px; height: 96px; }
+  .name { font-size: 18px; }
+}
+
+@media (max-width: 420px) {
+  .wrap { padding: 0 16px; }
+  .bar nav { gap: 10px; }
+  .bar nav a { font-size: 11px; }
+  .bar-brand span { display: none; }
+  .person { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .mark svg { transition: none; }
+  .hero-map .utd { animation: none; }
+}
