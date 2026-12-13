@@ -360,6 +360,8 @@ h2::before { content: "> "; color: var(--accent); }
 .lab-iris { --lab: #3e8ef7; }
 .lab-cvmc { --lab: #8e6cf0; }
 .lab-irvl { --lab: #e93d82; }
+.lab-zhang { --lab: #a9714b; }
+.lab-hai { --lab: #9bc53d; }
 .lab2-hexd { --lab2: #e5484d; }
 .lab2-ding { --lab2: #f5a524; }
 .lab2-guo { --lab2: #30a46c; }
@@ -367,6 +369,8 @@ h2::before { content: "> "; color: var(--accent); }
 .lab2-iris { --lab2: #3e8ef7; }
 .lab2-cvmc { --lab2: #8e6cf0; }
 .lab2-irvl { --lab2: #e93d82; }
+.lab2-zhang { --lab2: #a9714b; }
+.lab2-hai { --lab2: #9bc53d; }
 
 /* the frame is the lab colour (two colours, split, for a student in two labs) */
 .frame {
