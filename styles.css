@@ -348,16 +348,39 @@ h2::before { content: "> "; color: var(--accent); }
 
 .legend li { display: flex; align-items: center; }
 
-/* one coloured pixel per lab */
-.lab { display: inline-block; width: 8px; height: 8px; margin-right: 6px; flex: none; }
-.lab + .lab { margin-left: -3px; }
-.lab-hexd { background: #e5484d; }
-.lab-ding { background: #f5a524; }
-.lab-guo { background: #30a46c; }
-.lab-de4m { background: #12a5a5; }
-.lab-iris { background: #3e8ef7; }
-.lab-cvmc { background: #8e6cf0; }
-.lab-irvl { background: #e93d82; }
+.legend a { color: inherit; text-decoration: none; border-bottom: 1px dashed var(--faint); }
+.legend a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* one colour per lab: a pixel in the legend, a frame around each student */
+.lab { display: inline-block; width: 8px; height: 8px; margin-right: 6px; flex: none; background: var(--lab); }
+.lab-hexd { --lab: #e5484d; }
+.lab-ding { --lab: #f5a524; }
+.lab-guo { --lab: #30a46c; }
+.lab-de4m { --lab: #12a5a5; }
+.lab-iris { --lab: #3e8ef7; }
+.lab-cvmc { --lab: #8e6cf0; }
+.lab-irvl { --lab: #e93d82; }
+.lab2-hexd { --lab2: #e5484d; }
+.lab2-ding { --lab2: #f5a524; }
+.lab2-guo { --lab2: #30a46c; }
+.lab2-de4m { --lab2: #12a5a5; }
+.lab2-iris { --lab2: #3e8ef7; }
+.lab2-cvmc { --lab2: #8e6cf0; }
+.lab2-irvl { --lab2: #e93d82; }
+
+/* the frame is the lab colour (two colours, split, for a student in two labs) */
+.frame {
+  width: 96px;
+  height: 96px;
+  padding: 4px;
+  background: linear-gradient(135deg, var(--lab) 50%, var(--lab2, var(--lab)) 50%);
+  clip-path: polygon(
+    0 calc(var(--px) * 2), var(--px) calc(var(--px) * 2), var(--px) var(--px), calc(var(--px) * 2) var(--px), calc(var(--px) * 2) 0,
+    calc(100% - var(--px) * 2) 0, calc(100% - var(--px) * 2) var(--px), calc(100% - var(--px)) var(--px), calc(100% - var(--px)) calc(var(--px) * 2), 100% calc(var(--px) * 2),
+    100% calc(100% - var(--px) * 2), calc(100% - var(--px)) calc(100% - var(--px) * 2), calc(100% - var(--px)) calc(100% - var(--px)), calc(100% - var(--px) * 2) calc(100% - var(--px)), calc(100% - var(--px) * 2) 100%,
+    calc(var(--px) * 2) 100%, calc(var(--px) * 2) calc(100% - var(--px)), var(--px) calc(100% - var(--px)), var(--px) calc(100% - var(--px) * 2), 0 calc(100% - var(--px) * 2)
+  );
+}
 
 .students {
   list-style: none;
